@@ -1,6 +1,7 @@
-// Screenshot fixture standing in for Service.qml. It exposes the same
-// properties and methods the bar widget reads, with no MPRIS import, so the
-// capture host never sees or controls a real media player.
+// Stand-in for Service.qml in the preview renders. It has the properties and
+// methods the bar widget reads and no MPRIS import, so a render never sees
+// or controls a real media player: it serves one fictional track and a
+// self-drawn cover that scripts/render-preview.py writes for each run.
 import QtQuick
 
 QtObject {
@@ -11,7 +12,8 @@ QtObject {
   property string artist: ""
   property string album: ""
   property string artUrl: ""
-  // The fixture's cover is already a local file, so there is nothing to fetch.
+  // The cover is already a local file, as the real service's artwork helper
+  // leaves it, so there is nothing to fetch.
   readonly property string artSource: artUrl
   readonly property bool hasMedia: title !== "" || artist !== ""
   readonly property QtObject activePlayer: QtObject {

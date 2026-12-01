@@ -3,9 +3,11 @@
 A native Quattro/Quickshell now-playing widget for the Omarchy bar, with media
 controls, live album art, and artist/title details:
 
-![Media Controls + Album Art in the Omarchy bar](preview.png)
+![The media widget in the Omarchy bar with its appearance panel open, playing a made-up track with a self-drawn cover (synthetic data)](preview.png)
 
 `previous` · `play/pause` · `next` · `album art` · `artist — title`
+
+![The widget in the Retro 82, Tokyo Night, Gruvbox and Catppuccin Latte themes: playing, with the seek buttons on, and paused (synthetic data)](preview-bar.png)
 
 Optional seek buttons go back and forward 10 seconds:
 `previous` · `back 10 s` · `play/pause` · `forward 10 s` · `next`. Turn them on
@@ -129,26 +131,29 @@ player that supports seeking. `status` returns JSON with `available`,
 
 ## Screenshots
 
-`preview.png` shows the actual widget and its appearance panel with synthetic
-data: an invented artist and tracks and a self-drawn abstract cover. It shows
-the full layout while playing, with the panel opened under it, large and in the
-middle of the image, because the marketplace card shows only a wide strip from
-the middle and websites crop it to 16:9.
+`preview.png` and `preview-bar.png` show the actual widget and its appearance
+panel with synthetic data: a made-up artist and track and a self-drawn
+abstract cover. `preview.png` shows the bar with the panel open, placed in the
+middle band that the marketplace card keeps; `preview-bar.png` shows the
+widget playing, with the seek buttons on, and paused, in four themes.
 
-`tools/capture/` copies the production `BarWidget.qml`, `BarGeometry.js`,
-`ServiceSource.qml`, `TextLimit.js` and `Transport.js` into a temporary
-offscreen Quickshell host with Omarchy's installed `Commons` and `Ui`, the
-Ristretto theme, and JetBrainsMono Nerd Font. `Service.qml` is replaced by a
-fixture with no MPRIS import, so the capture never sees or controls a real
-media player. The workspaces, clock and tray icons beside the widget are plain
-stand-ins drawn with the bar's font and colors. The background is Omarchy's
-Ristretto wallpaper, blurred and darkened.
+`scripts/render-preview.py` renders both from the plugin's real QML.
+`scripts/preview/shell.qml` puts the production `BarWidget.qml` on a made-up
+desktop: a stock theme's wallpaper under a stand-in for the Omarchy bar, whose
+workspaces, clock and status icons are plain stand-ins drawn with the bar's
+font and colors. `Service.qml` is replaced by a fixture with no MPRIS import
+(`scripts/preview/Service.qml`), so a render never sees or controls a real
+media player. Each image uses a stock Omarchy theme generated into a throwaway
+HOME, never the theme in use. Quickshell draws at exactly 3x device pixels and
+the windows are grabbed directly, so nothing is resampled.
+
+It needs a running Hyprland session: the desktop is a layer-shell surface,
+on screen for a few seconds, that takes no keyboard focus. It fails on QML
+errors.
 
 ```bash
-/usr/bin/python3 -B tools/capture/capture.py [captures-dir]
+scripts/render-preview.py [--only hero|bar]...
 ```
-
-The script requests OpenGL and refuses a software-rendered capture.
 
 ## Validation
 
