@@ -34,4 +34,15 @@ TestCase {
     verify(Transport.seekBy(subject, "-10"))
     compare(subject.offsets, [-10])
   }
+
+  function test_explicitPlayerStaysSelectedWhilePaused() {
+    var paused = { dbusName: "music", isPlaying: false }
+    var playing = { dbusName: "browser", isPlaying: true }
+    var proxy = { desktopEntry: "playerctld", isPlaying: true }
+    var players = [proxy, paused, playing]
+    compare(Transport.choosePlayer(players, "music", "browser"), paused)
+    compare(Transport.choosePlayer(players, "", "music"), playing)
+    compare(Transport.choosePlayer([playing], "music", ""), playing)
+    compare(Transport.choosePlayer([], "music", ""), null)
+  }
 }

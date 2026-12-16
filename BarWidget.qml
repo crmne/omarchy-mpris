@@ -395,6 +395,45 @@ BarWidget {
           elide: Text.ElideRight
         }
 
+        Repeater {
+          model: {
+            var service = root.mediaService
+            if (!service || !service.sourcePlayers || service.sourcePlayers.length < 2) return []
+            return [null].concat(Array.from(service.sourcePlayers))
+          }
+          delegate: Rectangle {
+            required property var modelData
+            readonly property string keyName: modelData ? root.mediaService.playerKey(modelData) : ""
+            readonly property bool chosen: root.mediaService.selectedPlayerKey === keyName
+            width: settingsColumn.width
+            height: Style.space(28)
+            radius: Style.cornerRadius
+            color: chosen || pointer.containsMouse || activeFocus ? Util.alpha(Commons.Color.accent, 0.16) : "transparent"
+            activeFocusOnTab: true
+            Accessible.role: Accessible.RadioButton
+            Accessible.name: playerText.text
+            Accessible.checked: chosen
+            function choose() { root.mediaService.selectedPlayerKey = keyName }
+            Accessible.onPressAction: choose()
+            Keys.onReturnPressed: choose()
+            Keys.onSpacePressed: choose()
+            Text {
+              id: playerText
+              anchors.fill: parent
+              anchors.leftMargin: Style.space(6)
+              textFormat: Text.PlainText
+              text: parent.modelData ? String(parent.modelData.identity || parent.keyName) + " · " + String(parent.modelData.trackTitle || parent.modelData.trackArtist || "") : "Automatic"
+              verticalAlignment: Text.AlignVCenter
+              font.family: root.bar ? root.bar.fontFamily : Style.font.family
+              font.pixelSize: Style.font.body
+              font.bold: parent.chosen
+              color: Commons.Color.foreground
+              elide: Text.ElideRight
+            }
+            MouseArea { id: pointer; anchors.fill: parent; hoverEnabled: true; onClicked: parent.choose() }
+          }
+        }
+
         PanelSeparator {
           foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
         }

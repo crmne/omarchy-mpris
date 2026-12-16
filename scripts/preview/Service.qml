@@ -1,6 +1,6 @@
 // Stand-in for Service.qml in the preview renders. It has the properties and
 // methods the bar widget reads and no MPRIS import, so a render never sees
-// or controls a real media player: it serves one fictional track and a
+// or controls a real media player: it serves fictional tracks and a
 // self-drawn cover that scripts/render-preview.py writes for each run.
 import QtQuick
 
@@ -8,6 +8,9 @@ QtObject {
   id: fixture
   property bool ipcEnabled: false
   property bool playing: true
+  property string selectedPlayerKey: ""
+  readonly property var sourcePlayers: [{identity: "Music", trackTitle: title}, {identity: "Podcasts", trackTitle: "The night sky"}]
+  function playerKey(player) { return player.identity }
   property string title: ""
   property string artist: ""
   property string album: ""

@@ -8,6 +8,12 @@ import "Artwork.js" as ArtworkRules
 Item {
   id: root
 
+  // Explicit choices win over playback heuristics until the track goes away.
+  property string selectedPlayerKey: ""
+  onSourcePlayersChanged: {
+    if (selectedPlayerKey && !Transport.byKey(sourcePlayers, selectedPlayerKey))
+      selectedPlayerKey = ""
+  }
   property string preferredPlayerKey: ""
   property bool ipcEnabled: true
 
@@ -32,17 +38,7 @@ Item {
     artViewers = ArtworkRules.withViewer(artViewers, viewer, showing)
   }
 
-  function playerKey(player) {
-    if (!player) return ""
-    return String(player.dbusName || player.desktopEntry || player.identity || player.uniqueId || "")
-  }
-
-  function isProxy(player) {
-    if (!player) return false
-    var dbus = String(player.dbusName || "").toLowerCase()
-    var desktop = String(player.desktopEntry || "").toLowerCase()
-    return dbus.indexOf("playerctld") !== -1 || desktop === "playerctld"
-  }
+  function playerKey(player) { return Transport.playerKey(player) }
 
   function hasTrack(player) {
     return !!(player && (player.trackTitle || player.trackArtist || player.trackArtUrl))
@@ -60,32 +56,8 @@ Item {
     return result
   }
 
-  function findPreferred() {
-    if (!preferredPlayerKey) return null
-    for (var i = 0; i < sourcePlayers.length; i++) {
-      if (playerKey(sourcePlayers[i]) === preferredPlayerKey) return sourcePlayers[i]
-    }
-    return null
-  }
-
-  function firstMatching(playing, proxy) {
-    for (var i = 0; i < sourcePlayers.length; i++) {
-      var player = sourcePlayers[i]
-      if (!!player.isPlaying === playing && isProxy(player) === proxy) return player
-    }
-    return null
-  }
-
   function chooseActivePlayer() {
-    var preferred = findPreferred()
-    if (preferred && preferred.isPlaying) return preferred
-
-    return firstMatching(true, false)
-      || firstMatching(true, true)
-      || preferred
-      || firstMatching(false, false)
-      || firstMatching(false, true)
-      || null
+    return Transport.choosePlayer(sourcePlayers, selectedPlayerKey, preferredPlayerKey)
   }
 
   function remember(player) {

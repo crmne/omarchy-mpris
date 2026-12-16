@@ -108,6 +108,9 @@ omarchy plugin enable crmne.mpris --section right --before omarchy.tray
 Click album art or the label to raise the player, and middle-click there for
 the previous track. Scrolling anywhere over the controls changes track.
 Right-click any part of the widget to open its appearance panel.
+When several players have tracks, choose one to follow it even while paused.
+Choose **Automatic** to follow playback again. The selection clears when
+the player stops or disappears.
 
 The appearance panel and Omarchy bar settings expose adaptive layout,
 transport controls, seek buttons, album artwork, artist visibility, album-art
