@@ -24,6 +24,13 @@ function isProxy(player) {
   return dbus.indexOf("playerctld") !== -1 || desktop === "playerctld"
 }
 
+// The players to offer when there is more than one to follow. playerctld only
+// repeats the player it follows, so it is never a choice of its own.
+function choices(players) {
+  var real = players.filter(function(player) { return !isProxy(player) })
+  return real.length > 1 ? real : []
+}
+
 function byKey(players, key) {
   if (!key) return null
   return players.find(function(player) { return playerKey(player) === key }) || null

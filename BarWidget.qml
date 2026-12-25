@@ -398,8 +398,8 @@ BarWidget {
         Repeater {
           model: {
             var service = root.mediaService
-            if (!service || !service.sourcePlayers || service.sourcePlayers.length < 2) return []
-            return [null].concat(Array.from(service.sourcePlayers))
+            var players = service && service.sourcePlayers ? Transport.choices(Array.from(service.sourcePlayers)) : []
+            return players.length > 0 ? [null].concat(players) : []
           }
           delegate: Rectangle {
             required property var modelData

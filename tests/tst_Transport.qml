@@ -45,4 +45,14 @@ TestCase {
     compare(Transport.choosePlayer([playing], "music", ""), playing)
     compare(Transport.choosePlayer([], "music", ""), null)
   }
+
+  function test_offersOnlyRealPlayersAndOnlyWhenThereAreSeveral() {
+    var music = { dbusName: "org.mpris.MediaPlayer2.music" }
+    var browser = { dbusName: "org.mpris.MediaPlayer2.browser" }
+    var proxy = { dbusName: "org.mpris.MediaPlayer2.playerctld" }
+    compare(Transport.choices([]), [])
+    compare(Transport.choices([music]), [])
+    compare(Transport.choices([proxy, music]), [])
+    compare(Transport.choices([proxy, music, browser]), [music, browser])
+  }
 }
