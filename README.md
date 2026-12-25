@@ -33,8 +33,8 @@ again.
 It works with Spotify and other Linux media players that expose the standard
 MPRIS interface. The widget uses Quickshell's MPRIS service directly: it does
 not poll `playerctl` or depend on the old Waybar scripts. It also works on custom or cloned bars, which do not receive
-the shell's plugin services: there the widget runs its own copy of the
-service.
+the shell's plugin services: there the widget finds the plugin's service by
+itself, so every bar and the IPC commands follow the same player.
 
 ## Install
 

@@ -50,7 +50,7 @@ BAR_ROWS = [("retro-82", "playing"), ("tokyo-night", "seek"),
             ("gruvbox", "paused"), ("catppuccin-latte", "playing")]
 STATE_LABELS = {"playing": "playing", "paused": "paused", "seek": "seek buttons on"}
 # The production files the widget loads; Service.qml is the fixture.
-PLUGIN_FILES = ["BarWidget.qml", "BarGeometry.js", "ServiceSource.qml", "TextLimit.js",
+PLUGIN_FILES = ["BarWidget.qml", "BarGeometry.js", "ServiceSource.qml", "Bridge.js", "TextLimit.js",
                 "Transport.js", "Artwork.qml", "Artwork.js", "bin"]
 
 

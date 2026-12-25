@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import "../"
+import "../Bridge.js" as Bridge
 
 TestCase {
   id: testCase
@@ -52,6 +53,10 @@ TestCase {
     fallbackCount = 0
   }
 
+  function cleanup() {
+    Bridge.publish(null)
+  }
+
   function test_hostedService() {
     var subject = source(trustedBar)
     compare(subject.service, hosted)
@@ -80,5 +85,35 @@ TestCase {
     verify(subject.service !== null)
     subject.bar = trustedBar
     compare(subject.service, hosted)
+  }
+
+  // Two monitors with a cloned bar: a player chosen on one has to be the
+  // player the other one, and the IPC target, follow.
+  function test_restrictedBarsShareThePublishedService() {
+    Bridge.publish(hosted)
+    var first = source(restrictedBar)
+    var second = source(restrictedBar)
+    compare(first.service, hosted)
+    compare(second.service, hosted)
+    compare(fallbackCount, 0)
+  }
+
+  function test_followsAServicePublishedLater() {
+    var subject = source(restrictedBar)
+    compare(fallbackCount, 1)
+    Bridge.publish(hosted)
+    compare(subject.service, hosted)
+    // A retired service leaves its replacement alone, and the widget is not
+    // left without one when the last goes.
+    Bridge.clear(shelllessBar)
+    compare(subject.service, hosted)
+    Bridge.clear(hosted)
+    verify(subject.service !== null)
+    verify(subject.service !== hosted)
+  }
+
+  function test_hostedServiceWinsOverThePublishedOne() {
+    Bridge.publish(shelllessBar)
+    compare(source(trustedBar).service, hosted)
   }
 }

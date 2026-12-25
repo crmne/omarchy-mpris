@@ -4,6 +4,7 @@ import Quickshell.Io
 import Quickshell.Services.Mpris
 import "Transport.js" as Transport
 import "Artwork.js" as ArtworkRules
+import "Bridge.js" as Bridge
 
 Item {
   id: root
@@ -15,7 +16,12 @@ Item {
       selectedPlayerKey = ""
   }
   property string preferredPlayerKey: ""
+  // Only the shell's own instance answers IPC, and only it is published for
+  // the widgets on custom and cloned bars. See ServiceSource.qml.
   property bool ipcEnabled: true
+
+  Component.onCompleted: if (ipcEnabled) Bridge.publish(root)
+  Component.onDestruction: Bridge.clear(root)
 
   readonly property var players: Mpris.players ? Mpris.players.values : []
   readonly property var sourcePlayers: availablePlayers()
